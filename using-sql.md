@@ -59,3 +59,34 @@ let queryMaria = function(sql, values) {
 module.exports = {
   queryMaria,
 };
+
+
+-----------
+Sequelize 
+
+'use strict';
+const db = {};
+const Sequelize = require('sequelize');
+const sequelize = new Sequelize('schemaname', 'user', 'password', {
+  host: 'host',
+  dialect: 'mysql',
+  operatorsAliases: false,
+
+  pool: {
+    max: 4,
+    min: 1,
+    acquire: 40000,
+    idle: 20000,
+  },
+  define: {
+    timestamps: false,
+  },
+});
+
+db.sequelize = sequelize;
+db.Sequelize = Sequelize;
+
+// Import Models such that we can use them in the api just by importing 'db'
+db.TableName = require('./models/TABLE_NAME')(sequelize, Sequelize);
+
+module.exports = db;
