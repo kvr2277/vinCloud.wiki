@@ -17,7 +17,7 @@ let sqlConnection = function sqlConnection(sql, values, next) {
   let connection = mysql.createConnection({
 
     host: 'host',
-    port: '3306',
+    port: 'port',
     user: 'user',
     password: 'password',
     database: 'schemaname',
